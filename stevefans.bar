@@ -1,7 +1,7 @@
 <bar protocol-version="0"
      id="stevefans"
      title="SteveFans"
-     version="1.12.4"
+     version="1.13.0"
      category="social"
      description="Lobe MyGo 风格的 X 粉丝看板：点阵标题、数字与标签，主读数加账号列表，滚动动画、X 认证徽章和 14 天面积图。"
      license="MIT"
@@ -21,6 +21,8 @@
     <input name="users" type="string" label="X 账号" default="st7evechou" required="true"
            placeholder="st7evechou, elonmusk"
            help="逗号或空格分隔，不要带 `@`。第一个账号决定菜单栏显示的粉丝数。" />
+    <input name="milestone" type="integer" min="0" label="粉丝里程碑间隔" default="0"
+           help="例如填 1000，每跨过一个整千粉丝数时通知。填 0 关闭。" />
   </inputs>
 
   <docs><![CDATA[Lobe MyGo 风格看板，跟随系统深浅色。上方的主读数显示当前选中的账号：点阵粉丝数（首次加载和变化时滚动）、近 7 天涨跌、近 14 天面积图，以及 Following、Posts、Joined 三项。填写多个账号时，下方的账号列表逐行列出每个账号的粉丝数和涨跌，点击一行把它换到主读数，双击在 X 打开，选择会记住；菜单栏始终显示第一个账号的粉丝数。在 Inputs 里填写一个或多个 X 用户名（逗号或空格分隔，不带 @），数据来自公开的 FxTwitter API，头像经 unavatar.io 取回（pbs.twimg.com 在部分网络下不可达）。标题、粉丝数、标签、统计值和涨跌使用 5×7 点阵；X 认证使用官方认证徽章；涨跌和趋势按本机每天采样，仅从首次打开看板后开始积累，图上的横线标出 7 天涨跌的起算点。]]></docs>
@@ -201,6 +203,7 @@ const clock = t => { const d = new Date(t); return String(d.getHours()).padStart
 // State
 // ---------------------------------------------------------------------------
 
+let milestone = 0;
 let target = [];
 let selectedKey = "";   // lowercase handle shown in the readout
 let inputErr = "";
@@ -227,6 +230,7 @@ function parseUsers(raw) {
 }
 
 function sync(env) {
+  milestone = Number(env?.inputs?.milestone) || 0;
   const raw = (env && env.inputs && env.inputs.users) || "";
   const next = parseUsers(raw);
   const key = next.map(t => t.key).join("|");
@@ -404,6 +408,20 @@ async function load() {
   return results;
 }
 
+function checkMilestone(handle, count) {
+  if (milestone <= 0 || !Number.isFinite(count)) return;
+  const key = "stevefans.milestone." + handle.toLowerCase();
+  const level = Math.floor(count / milestone) * milestone;
+  try {
+    const previous = JSON.parse(localStorage.getItem(key) || "null");
+    if (previous?.step === milestone) {
+      if (level <= previous.level) return;
+      $metrix.notify("SteveFans · @" + handle, `粉丝突破 ${comma(level)}，当前 ${comma(count)}`);
+    }
+    localStorage.setItem(key, JSON.stringify({step: milestone, level}));
+  } catch {}
+}
+
 function refresh() {
   if (!target.length) return Promise.resolve();
   if (inflight) return inflight;
@@ -428,6 +446,7 @@ function refresh() {
       let changed = false;
       for (const r of res) {
         if (!r.data) continue;
+        checkMilestone(r.handle, r.data.followers);
         const k = r.handle.toLowerCase();
         const before = prev.get(k);
         if (before === null || before === undefined) {

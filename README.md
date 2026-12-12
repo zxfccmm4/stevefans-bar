@@ -5,7 +5,7 @@
 `.bar` v0 单文件看板，无构建步骤、无后端、无鉴权。
 
 ![protocol](https://img.shields.io/badge/protocol-v0-4a9eff)
-![dashboard](https://img.shields.io/badge/dashboard-1.12.4-4a9eff)
+![dashboard](https://img.shields.io/badge/dashboard-1.13.0-4a9eff)
 ![license](https://img.shields.io/badge/license-MIT-black)
 [![release](https://img.shields.io/github/v/release/zxfccmm4/stevefans-bar?color=4a9eff&label=release)](https://github.com/zxfccmm4/stevefans-bar/releases/latest)
 
@@ -23,6 +23,7 @@
 
 ## 功能
 
+- **里程碑提醒**：把「粉丝里程碑间隔」设为 1000，可在每次跨过新的整千人数时收到通知。首次读取只建立基线，填 0 关闭。
 - **主读数 + 账号列表**：面板上方是一张主读数卡，显示当前选中账号的头像、昵称、认证徽章、点阵粉丝数（悬停可看精确值）、7 天涨跌、14 天面积图，以及 FOLLOWING / POSTS / JOINED。填写多个账号时，下方按行列出每个账号的粉丝数和涨跌。
 - **切换选中账号**：点一行把该账号换到主读数，双击在 X 打开；选择写入 `localStorage`，下次打开保持不变。菜单栏始终显示第一个账号的粉丝数。
 - **点阵数据层**：标题、粉丝数、FOLLOWERS / FOLLOWING / POSTS / JOINED、涨跌、更新时间和错误标签都用 5×7 点阵绘制；昵称、`@handle` 和中文提示保留原生字体。
@@ -92,6 +93,7 @@ curl -fsS -X POST "$MB/v0/dashboards" \
 
 | 版本 | 变化 |
 | :--- | :--- |
+| 1.13.0 | 新增可选的粉丝里程碑通知，按账号记录已达到的人数 |
 | 1.12.4 | 表头恢复官方矢量 X 标志（18 DIP），标题保持 2× |
 | 1.12.3 | 标题从 2.5× 降到 2×；X 标志改手绘 9×9 像素画（1.12.4 已换回矢量） |
 | 1.12.2 | 表头压缩，标题 3× → 2.5×，X 标志首次改为像素块 |
@@ -136,6 +138,7 @@ A [Metrix.Bar](https://metrix.bar) dashboard for X follower counts: a 5×7 dot-m
 
 The accounts in these screenshots are real; the trend and deltas are sample data. In normal use the chart needs two daily samples before it appears, showing a dashed placeholder until then.
 
+- **Milestones** — set an interval such as 1,000 to be notified at each new multiple. The first reading sets the baseline. Set 0 to disable.
 - **Readout + list** — the card on top shows the selected account's avatar, name, badge, dot-matrix follower count (hover for the exact figure), 7-day delta, 14-day chart and FOLLOWING / POSTS / JOINED. Every tracked account gets one 34 DIP row with its count and delta.
 - **Switching accounts** — click a row to move it into the readout, double-click to open it on X; the choice persists in `localStorage`. The menu bar always shows the first account.
 - **Dot matrix** — title, follower count, labels, stats, delta, freshness and error tags share one 5×7 font; names, handles and Chinese hints stay native.
@@ -153,6 +156,7 @@ Data comes from the public `https://api.fxtwitter.com/<handle>` endpoint; avatar
 
 | Version | Change |
 | :--- | :--- |
+| 1.13.0 | Optional follower milestone notifications with a separate high-water mark per account |
 | 1.12.4 | Restored the official vector X mark at 18 DIP; title stays at 2× |
 | 1.12.3 | Title 2.5× → 2×; X mark redrawn as a 9×9 pixel drawing (reverted in 1.12.4) |
 | 1.12.2 | Compact header; title 3× → 2.5×; first pixel version of the X mark |
