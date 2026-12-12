@@ -1,7 +1,7 @@
 <bar protocol-version="0"
      id="stevefans"
      title="SteveFans"
-     version="1.12.4"
+     version="1.13.1"
      category="social"
      description="Lobe MyGo 风格的 X 粉丝看板：点阵标题、数字与标签，主读数加账号列表，滚动动画、X 认证徽章和 14 天面积图。"
      license="MIT"
@@ -123,10 +123,11 @@ const chargeDots = n => {
   return true;
 };
 
-const dotCell = scale => ({ gap: scale >= 7 ? 2 : 1, cell: scale - (scale >= 7 ? 2 : 1) });
+// Keep small 5×7 glyphs legible at menu-bar sizes without changing the grid pitch.
+const dotGap = scale => scale >= 7 ? 2 : scale < 3 ? 0.5 : 1;
 
 function dotMetrics(text, scale) {
-  const { gap } = dotCell(scale);
+  const gap = dotGap(scale);
   const n = String(text).length;
   if (!n) return { width: 0, height: 0, gap, cell: scale - gap };
   return { width: (6 * n - 1) * scale - gap, height: 7 * scale - gap, gap, cell: scale - gap };
@@ -477,9 +478,9 @@ function hookTheme() {
 
 const K = { muted: "textMuted", down: "danger", accent: "accent" };
 const ink = {
-  label: () => (isDarkTheme() ? "#a8adb5" : "#6b7280"),
-  up: () => (isDarkTheme() ? "#86efac" : "#0a7f3f"),
-  down: () => (isDarkTheme() ? "#f87171" : "#b91c1c"),
+  label: () => (isDarkTheme() ? "#c1c6ce" : "#4b5361"),
+  up: () => (isDarkTheme() ? "#86efac" : "#076735"),
+  down: () => (isDarkTheme() ? "#ff9494" : "#a11e24"),
 };
 const tint = {
   up: () => (isDarkTheme() ? "bg-[#86efac14]" : "bg-[#0a7f3f0f]"),

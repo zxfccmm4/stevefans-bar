@@ -5,7 +5,7 @@
 `.bar` v0 单文件看板，无构建步骤、无后端、无鉴权。
 
 ![protocol](https://img.shields.io/badge/protocol-v0-4a9eff)
-![dashboard](https://img.shields.io/badge/dashboard-1.12.4-4a9eff)
+![dashboard](https://img.shields.io/badge/dashboard-1.13.1-4a9eff)
 ![license](https://img.shields.io/badge/license-MIT-black)
 [![release](https://img.shields.io/github/v/release/zxfccmm4/stevefans-bar?color=4a9eff&label=release)](https://github.com/zxfccmm4/stevefans-bar/releases/latest)
 
